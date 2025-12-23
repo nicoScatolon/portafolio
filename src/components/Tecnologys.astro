@@ -1,0 +1,84 @@
+---
+type TechGroup = {
+  title: string;
+  items: string[];
+};
+
+const techGroups: TechGroup[] = [
+  {
+    title: "Lenguajes",
+    items: ["Python", "JavaScript", "TypeScript", "Java", "Go", "SQL"],
+  },
+  {
+    title: "Frameworks & Librerías",
+    items: ["Node.js", "Express", "Django", "Flask", "FastAPI", "Spring Boot"],
+  },
+  {
+    title: "Bases de Datos",
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Firebase"],
+  },
+  {
+    title: "DevOps & Herramientas",
+    items: ["Docker", "Git", "Linux", "AWS", "CI/CD", "Nginx"],
+  },
+  {
+    title: "Conceptos",
+    items: [
+      "REST API",
+      "GraphQL",
+      "Microservicios",
+      "Testing",
+      "Seguridad",
+      "Clean Code",
+    ],
+  },
+];
+---
+
+<section
+  id="tecnologias"
+  class="max-w-7xl mx-auto px-6 pt-16 pb-26"
+>
+
+  <!-- Header -->
+  <header class="text-center mb-10">
+    <h2 class="text-4xl md:text-5xl font-bold text-slate-900">
+      Habilidades Técnicas
+    </h2>
+    <div class="w-20 h-1.5 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+  </header>
+
+  <!-- Grid -->
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {techGroups.map((group) => (
+      <div
+        class="
+          bg-white rounded-2xl
+          border border-slate-200
+          shadow-sm
+          p-8
+          hover:shadow-md transition
+        "
+      >
+        <h3 class="text-xl font-semibold text-slate-900 mb-5">
+          {group.title}
+        </h3>
+
+        <div class="flex flex-wrap gap-3">
+          {group.items.map((tech) => (
+            <span
+              class="
+                px-4 py-1.5 text-sm
+                rounded-full
+                bg-blue-50 text-blue-700
+                border border-blue-100
+              "
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

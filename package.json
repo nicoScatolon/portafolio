@@ -9,6 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/public-sans": "^5.2.7",
+    "@fontsource/public-sans": "^5.2.7",
     "astro": "^5.16.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18"
   }
 }
