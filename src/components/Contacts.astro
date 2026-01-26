@@ -1,7 +1,6 @@
 ---
-// CONFIGURACIÓN: Usá el hash de FormSubmit en lugar del email directo (más privado)
-const YOUR_EMAIL = "nicolasscatolon01@gmail.com"; // Hash de FormSubmit (más seguro)
-// O dejá tu email directo: "nicolasscatolon01@gmail.com"
+const YOUR_EMAIL = "6a523e072db1bd97c7ee5fc2a73d3438";
+
 
 type ContactIcon = 'email' | 'phone' | 'location';
 type ContactColor = 'blue' | 'green' | 'red';
@@ -130,7 +129,7 @@ const colorClasses: Record<ContactColor, string> = {
             name="mensaje"
             required
             rows="4"
-            placeholder="Contame sobre la oportunidad..."
+            placeholder="Contame sobre lo que buscas..."
             class="w-full rounded-lg border border-slate-300 px-4 py-2.5
                    text-slate-900 placeholder-slate-400
                    focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
