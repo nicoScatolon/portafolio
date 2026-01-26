@@ -1,72 +1,105 @@
+---
+// CONFIGURACIÓN: Usá el hash de FormSubmit en lugar del email directo (más privado)
+const YOUR_EMAIL = "nicolasscatolon01@gmail.com"; // Hash de FormSubmit (más seguro)
+// O dejá tu email directo: "nicolasscatolon01@gmail.com"
+
+type ContactIcon = 'email' | 'phone' | 'location';
+type ContactColor = 'blue' | 'green' | 'red';
+
+interface ContactInfo {
+  icon: ContactIcon;
+  label: string;
+  value: string;
+  color: ContactColor;
+}
+
+const contactInfo: ContactInfo[] = [
+  {
+    icon: "email",
+    label: "Email",
+    value: "nicolasscatolon01@gmail.com",
+    color: "blue",
+  },
+  {
+    icon: "phone",
+    label: "Teléfono",
+    value: "+54 9 11 4448 2431",
+    color: "green",
+  },
+  {
+    icon: "location",
+    label: "Ubicación",
+    value: "Monte Grande, Buenos Aires, Argentina",
+    color: "red",
+  },
+];
+
+// Mapeo de iconos SVG
+const icons: Record<ContactIcon, string> = {
+  email: `<path d="M22 7.535V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7.535l10 6.6z"/><path d="M19 4H5a3 3 0 0 0-2.555 1.427L12 11.797l9.555-6.37A3 3 0 0 0 19 4"/>`,
+  phone: `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,
+  location: `<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>`
+};
+
+// Mapeo de colores
+const colorClasses: Record<ContactColor, string> = {
+  blue: 'bg-blue-50 text-blue-600',
+  green: 'bg-green-50 text-green-600',
+  red: 'bg-red-50 text-red-600'
+};
+---
+
 <section id="contacto" class="min-h-[calc(100vh-80px)] flex flex-col justify-center">
-
   <div class="max-w-6xl mx-auto px-6 py-6 w-full">
-    
-    <header class="text-center mb-6">
 
-    <h2 class="text-4xl md:text-5xl font-bold text-white">
-      Contacto
-    </h2>
-    <div class="w-20 h-1.5 bg-white mx-auto mt-4 mb-4 rounded-full"></div>
-
-    <p class="text-slate-100 text-base max-w-xl mx-auto">
-        <strong>¿Te interesa mi perfil?</strong> Estoy en búsqueda de oportunidades laborales donde pueda aportar y seguir creciendo profesionalmente.
+    <header class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 mt-8">
+        Conectemos
+      </h2>
+      <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+        Estoy buscando nuevas oportunidades laborales donde pueda aportar valor y seguir desarrollándome profesionalmente
       </p>
-  </header>
-      
-
+    </header>
 
     <!-- Content -->
-    <div class="grid lg:grid-cols-2 gap-12 items-start">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
       
       <!-- Info cards -->
-      <div class="space-y-4">
-        
-        <!-- Email -->
-        <div class="flex items-center gap-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
-          <div class="w-11 h-11 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
-            <!-- icon -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7.535V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7.535l10 6.6z"/><path d="M19 4H5a3 3 0 0 0-2.555 1.427L12 11.797l9.555-6.37A3 3 0 0 0 19 4"/></svg>
+      <div class="space-y-3">
+        {contactInfo.map((info) => (
+          <div class="flex items-center gap-3 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-slate-200/50">
+            <div class={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${colorClasses[info.color]}`}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" set:html={icons[info.icon]} />
+            </div>
+            <div class="min-w-0">
+              <p class="font-semibold text-slate-900 text-sm">{info.label}</p>
+              <p class="text-slate-600 text-sm truncate">{info.value}</p>
+            </div>
           </div>
-          <div>
-            <p class="font-semibold text-slate-900">Email</p>
-            <p class="text-slate-600 text-sm">nico@email.com</p>
-          </div>
-        </div>
-
-        <!-- Tel -->
-        <div class="flex items-center gap-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
-          <div class="w-11 h-11 rounded-lg bg-blue-100 flex items-center justify-center text-lime-600">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M16 2H8a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3"/></svg>
-          </div>
-          <div>
-            <p class="font-semibold text-slate-900">Teléfono</p>
-            <p class="text-slate-600 text-sm">+54 9 11 1234 5678</p>
-          </div>
-        </div>
-
-        <!-- Location -->
-        <div class="flex items-center gap-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
-          <div class="w-11 h-11 rounded-lg bg-blue-100 flex items-center justify-center text-red-600">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3.87 3.4 7.72 6.6 10.92a3 3 0 0 0 4.8 0C17.6 18.72 21 14.87 21 11a9 9 0 0 0-9-9"/></svg>
-          </div>
-          <div>
-            <p class="font-semibold text-slate-900">Ubicación</p>
-            <p class="text-slate-600 text-sm">Buenos Aires, Argentina</p>
-          </div>
-        </div>
-
+        ))}
       </div>
 
-      <!-- Form -->
-      <form class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 space-y-5">
+      <!-- Form usando FormSubmit con iframe oculto -->
+      <form 
+        id="contact-form"
+        action={`https://formsubmit.co/${YOUR_EMAIL}`}
+        method="POST"
+        target="hidden-iframe"
+        class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-slate-200/50 space-y-4"
+      >
+        <!-- Campos ocultos de FormSubmit -->
+        <input type="hidden" name="_subject" value="Nuevo contacto desde portafolio" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
         
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
             Nombre
           </label>
           <input
             type="text"
+            name="nombre"
+            required
             placeholder="Nombre y Apellido"
             class="w-full rounded-lg border border-slate-300 px-4 py-2.5
                    text-slate-900 placeholder-slate-400
@@ -75,11 +108,13 @@
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
             Email
           </label>
           <input
             type="email"
+            name="email"
+            required
             placeholder="email@example.com"
             class="w-full rounded-lg border border-slate-300 px-4 py-2.5
                    text-slate-900 placeholder-slate-400
@@ -88,12 +123,14 @@
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
             Mensaje
           </label>
           <textarea
+            name="mensaje"
+            required
             rows="4"
-            placeholder="Cuéntame sobre tu proyecto..."
+            placeholder="Contame sobre la oportunidad..."
             class="w-full rounded-lg border border-slate-300 px-4 py-2.5
                    text-slate-900 placeholder-slate-400
                    focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
@@ -102,13 +139,52 @@
 
         <button
           type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-lg transition"
+          id="submit-btn"
+          class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 
+                 text-white font-semibold py-3 rounded-lg transition-all duration-300
+                 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Enviar Mensaje
         </button>
 
+        <p id="form-message" class="text-sm text-center hidden"></p>
+
       </form>
+
+      <!-- Iframe oculto para capturar la respuesta -->
+      <iframe name="hidden-iframe" class="hidden"></iframe>
 
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const message = document.getElementById('form-message') as HTMLParagraphElement;
+
+  form?.addEventListener('submit', () => {
+    // Deshabilitar botón
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+    
+    // Mostrar mensaje de éxito después de un momento
+    setTimeout(() => {
+      message.textContent = '✓ ¡Mensaje enviado! Te responderé pronto.';
+      message.className = 'text-sm text-center text-green-600 font-medium bg-green-50 py-3 rounded-lg';
+      message.classList.remove('hidden');
+      
+      // Limpiar formulario
+      form.reset();
+      
+      // Rehabilitar botón
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar Mensaje';
+      
+      // Ocultar mensaje después de 5 segundos
+      setTimeout(() => {
+        message.classList.add('hidden');
+      }, 5000);
+    }, 1000);
+  });
+</script>

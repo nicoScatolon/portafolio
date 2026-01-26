@@ -37,40 +37,41 @@ const techGroups: TechGroup[] = [
 
 <section
   id="tecnologias"
-  class="max-w-7xl mx-auto px-6 pt-16 pb-26"
+  class="max-w-7xl mx-auto px-6 py-16"
 >
-
   <!-- Header -->
-  <header class="text-center mb-12">
-    <h2 class="text-4xl md:text-5xl font-bold text-white">
-      Tecnologías
+  <header class="text-center mb-16">
+    <h2 class="text-4xl md:text-4xl font-bold text-white mb-4">
+      Stack Tecnológico
     </h2>
-    <div class="w-20 h-1.5 bg-white mx-auto mt-4 rounded-full"></div>
+    <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+      Las tecnologías que uso para dar vida a mis proyectos
+    </p>
   </header>
 
   <!-- Grid -->
-  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {techGroups.map((group) => (
       <div
         class="
-          bg-white rounded-2xl
-          border border-slate-200
-          shadow-sm
-          p-8
-          hover:shadow-md transition
+          bg-white/95 backdrop-blur-sm rounded-2xl
+          border border-slate-200/50
+          shadow-lg
+          p-6
         "
       >
-        <h3 class="text-xl font-semibold text-slate-900 mb-5">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">
           {group.title}
         </h3>
 
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-2">
           {group.items.map((tech) => (
             <span
               class="
-                px-4 py-1.5 text-sm
-                rounded-full
-                bg-blue-50 text-blue-700
+                px-3 py-1.5 text-sm font-medium
+                rounded-lg
+                bg-gradient-to-br from-blue-50 to-indigo-50
+                text-blue-700
                 border border-blue-100
               "
             >

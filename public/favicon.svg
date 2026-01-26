@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#fff" class="icon icon-tabler icons-tabler-filled icon-tabler-user" viewBox="0 0 24 24"><path fill="none" d="M0 0h24v24H0z"/><path d="M12 2a5 5 0 1 1-5 5l.005-.217A5 5 0 0 1 12 2m2 12a5 5 0 0 1 5 5v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-1a5 5 0 0 1 5-5z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fondo con gradiente -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1847ad;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#172b4e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Círculo de fondo -->
+  <circle cx="50" cy="50" r="48" fill="url(#grad)"/>
+  
+  <!-- Borde sutil -->
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#2d5cba" stroke-width="2"/>
+  
+  <!-- Iniciales NS -->
+  <text 
+    x="50" 
+    y="50" 
+    font-family="Public Sans, sans-serif" 
+    font-size="42" 
+    font-weight="700" 
+    fill="white" 
+    text-anchor="middle" 
+    dominant-baseline="central"
+  >
+    NS
+  </text>
+</svg>

@@ -18,7 +18,7 @@ import '@fontsource-variable/public-sans';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
@@ -42,7 +42,7 @@ import '@fontsource-variable/public-sans';
 <style>
 :root {
   --header-height: 80px;
-    --navbar-offset: 80px;
+  --navbar-offset: 80px;
   --header-height-shrink: 56px;
 }
 
@@ -84,17 +84,21 @@ html {
   color-scheme: dark light;
   scroll-behavior: smooth;
   font-family: "Public Sans", sans-serif;
-  background: linear-gradient(to bottom right, #0b1324, #0f1c33, #0b1324);
+  background: #0b1324; /* Fondo sólido que coincide con el gradiente */
+  overscroll-behavior: none; /* Previene el rebote del scroll */
 }
 
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: linear-gradient(to bottom right, #0b1324, #0f1c33, #0b1324);
 }
+
 #inicio {
   scroll-margin-top: 0;
 }
+
 section[id] {
   scroll-margin-top: var(--navbar-offset);
 }
