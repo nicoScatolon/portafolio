@@ -8,17 +8,13 @@ import Contacts from '../components/Contacts.astro';
 
 <Layout title="Nicolas Scatolon">
   <!-- HERO -->
-  <Summary />
+   <section class="bg-linear-to-br from-[#101b32] via-[#172b4e] to-[#1847ad]">
+     <Summary />
+     <Projects />
+     <Tecnologys />
+     <Contacts />
+   </section>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <section class="bg-slate-300 text-slate-900">
-    <Projects />
-    <Tecnologys />
-  </section>
 
-  <!-- CONTACTO -->
-  <section class="bg-linear-to-br from-blue-400 via-blue-500 to-blue-600 pt-20 pb-16 text-white">
-	<Contacts />
-	</section>
 
 </Layout>

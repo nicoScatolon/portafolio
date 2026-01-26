@@ -13,22 +13,105 @@ const { project } = Astro.props;
 ---
 
 <Layout title={project.title}>
-  <section class="max-w-5xl mx-auto px-6 py-20">
-    <img
-      src={project.image}
-      alt={project.title}
-      class="w-full rounded-2xl mb-10"
-    />
+  <section class="max-w-6xl mx-auto px-6 py-20">
 
-    <h1 class="text-4xl font-bold mb-4">{project.title}</h1>
-    <p class="text-gray-400 mb-8">{project.description}</p>
+    <!-- Breadcrumb -->
+    <a
+      href="/#proyectos"
+      class="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-500 mb-8 transition"
+    >
+      ← Volver a proyectos
+    </a>
 
-    <div class="flex flex-wrap gap-2">
-      {project.techs.map((tech: string) => (
-        <span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm">
-          {tech}
-        </span>
-      ))}
+    <!-- Media -->
+    <div class="mb-14 rounded-3xl overflow-hidden shadow-2xl bg-black">
+      {
+        project.media.type === "image" ? (
+          <img
+            src={project.media.src}
+            alt={project.title}
+            class="w-full object-cover"
+          />
+        ) : (
+          <video
+            src={project.media.src}
+            poster={project.media.poster}
+            class="w-full object-cover"
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+          />
+        )
+      }
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-3xl">
+
+      <!-- Title -->
+      <h1 class="text-4xl md:text-5xl font-bold text-slate-200 mb-6">
+        {project.title}
+      </h1>
+
+      <!-- Description -->
+      <p class="text-lg text-slate-600 leading-relaxed mb-10">
+        {project.description}
+      </p>
+
+      <!-- Tech stack -->
+      <div class="flex flex-wrap gap-3 mb-12">
+        {project.techs.map((tech: string) => (
+          <span
+            class="
+              px-4 py-1.5
+              rounded-full
+              text-sm font-medium
+              bg-blue-500/10
+              text-blue-600
+              border border-blue-500/20
+            "
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="flex flex-wrap gap-4">
+        <a
+          href="/#contacto"
+          class="
+            px-6 py-3
+            rounded-xl
+            bg-blue-500
+            text-white
+            font-medium
+            hover:bg-blue-600
+            transition
+          "
+        >
+          Contactarme
+        </a>
+
+        <a
+          href="/#proyectos"
+          class="
+            px-6 py-3
+            rounded-xl
+            border
+            border-slate-300
+            text-slate-700
+            font-medium
+            hover:bg-slate-100
+            transition
+          "
+        >
+          Ver más proyectos
+        </a>
+      </div>
+
     </div>
   </section>
 </Layout>
