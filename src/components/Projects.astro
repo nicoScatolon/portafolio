@@ -1,11 +1,9 @@
 ---
 import { projects } from "../data/projects";
+import ProjectModal from "./ProjectModal.astro";
 ---
 
-<section
-  id="proyectos"
-  class="max-w-7xl mx-auto px-6 py-16"
->
+<section id="proyectos" class="max-w-7xl mx-auto px-6 py-16">
   <header class="text-center mb-16">
     <h2 class="text-4xl md:text-4xl font-bold text-white mb-4">
       Mis Proyectos
@@ -15,16 +13,16 @@ import { projects } from "../data/projects";
     </p>
   </header>
 
-  <!-- Grid de proyectos -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {projects.map((project) => (
-      <a
-        href={`/portafolio/projects/${project.slug}`}
-        class="group block rounded-3xl overflow-hidden border bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
-      >
-        <div class="aspect-video overflow-hidden bg-black">
-          {
-            project.media.type === "image" ? (
+    {
+      projects.map((project) => (
+        <button
+          data-modal={`modal-${project.slug}`}
+          data-project={JSON.stringify(project)}
+          class="project-card group block rounded-3xl overflow-hidden border border-slate-200/50 bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 w-full text-left cursor-pointer"
+        >
+          <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+            {project.media.type === "image" ? (
               <img
                 src={project.media.src}
                 alt={project.title}
@@ -40,30 +38,176 @@ import { projects } from "../data/projects";
                 loop
                 playsinline
               />
-            )
-          }
-        </div>
-
-        <div class="p-6">
-          <h3 class="text-xl font-semibold mb-2 text-slate-900 group-hover:text-blue-600 transition-colors">
-            {project.title}
-          </h3>
-
-          <p class="text-slate-600 mb-4 text-sm line-clamp-2">
-            {project.description}
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            {project.techs.map((tech) => (
-              <span
-                class="px-3 py-1 text-xs rounded-full border border-slate-200 text-slate-700 bg-slate-50"
-              >
-                {tech}
-              </span>
-            ))}
+            )}
           </div>
-        </div>
-      </a>
-    ))}
+
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2 text-slate-900 group-hover:text-blue-600 transition-colors">
+              {project.title}
+            </h3>
+
+            <p class="text-slate-600 mb-4 text-sm line-clamp-2">
+              {project.description}
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              {project.techs.map((tech) => (
+                <span class="px-3 py-1 text-xs rounded-full border border-slate-200 text-slate-700 bg-slate-50">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </button>
+      ))
+    }
   </div>
+
+  {projects.map((project) => <ProjectModal projectId={project.slug} />)}
 </section>
+
+<script>
+  import { marked } from "marked";
+
+  interface Project {
+    slug: string;
+    title: string;
+    description: string;
+    longDescription: string;
+    techs: string[];
+    media: {
+      type: "image" | "video";
+      src: string;
+      poster?: string;
+    };
+    github?: string;
+    demo?: string;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const projectCards = document.querySelectorAll(".project-card");
+
+    projectCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const modalId = card.getAttribute("data-modal");
+        const projectDataStr = card.getAttribute("data-project");
+
+        if (!modalId || !projectDataStr) return;
+
+        const projectData: Project = JSON.parse(projectDataStr);
+        const modal = document.getElementById(modalId);
+        const modalContent = document.getElementById(
+          `modal-content-${projectData.slug}`
+        );
+
+        if (modal && modalContent) {
+          // Convertir Markdown a HTML
+          const htmlContent = marked.parse(projectData.longDescription);
+
+          modalContent.innerHTML = `
+            <div class="relative">
+              <!-- Header con imagen/video -->
+              <div class="relative h-[400px] overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+                ${
+                  projectData.media.type === "image"
+                    ? `<img 
+                        src="${projectData.media.src}" 
+                        alt="${projectData.title}" 
+                        class="w-full h-full object-cover opacity-90"
+                      />`
+                    : `<video 
+                        src="${projectData.media.src}" 
+                        poster="${projectData.media.poster || ""}" 
+                        class="w-full h-full object-cover opacity-90" 
+                        controls
+                        playsinline
+                      ></video>`
+                }
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                
+                <!-- Título sobre la imagen -->
+                <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                  <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-lg">
+                    ${projectData.title}
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Contenido -->
+              <div class="p-8 md:p-12 space-y-8">
+                
+                <!-- Descripción larga en Markdown -->
+                <div class="markdown-content prose prose-slate max-w-none">
+                  ${htmlContent}
+                </div>
+
+                <!-- Tecnologías -->
+                <div class="space-y-4 pt-6 border-t border-slate-200">
+                  <h3 class="text-xl font-semibold text-slate-900 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                    Stack Tecnológico
+                  </h3>
+                  <div class="flex flex-wrap gap-3">
+                    ${projectData.techs
+                      .map(
+                        (tech: string) => `
+                      <span class="px-5 py-2.5 text-sm font-medium rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-blue-700 hover:shadow-md transition-shadow">
+                        ${tech}
+                      </span>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex flex-wrap gap-4 pt-6">
+                  ${
+                    projectData.demo
+                      ? `<a 
+                          href="${projectData.demo}" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                        >
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                          </svg>
+                          Ver Demo
+                        </a>`
+                      : ""
+                  }
+                  ${
+                    projectData.github
+                      ? `<a 
+                          href="${projectData.github}" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                        >
+                          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                          </svg>
+                          Ver en GitHub
+                        </a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Mostrar modal con animación
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          setTimeout(() => {
+            modal.classList.add("show");
+          }, 10);
+          document.body.style.overflow = "hidden";
+        }
+      });
+    });
+  });
+</script>
