@@ -141,7 +141,6 @@ Este componente representa el núcleo persistente del sistema y permite estudiar
     techs: ["C", "Sockets", "Sistemas Distribuidos", "File Systems", "Concurrencia", "Paginación", "LRU", "CLOCK-M"],
     github: "https://github.com/nicoScatolon/ssoo-tp-2025-2c",
   },
-  // Agrega este proyecto al array en src/data/projects.ts
 
 {
   slug: "the-rise-of-gopher",
@@ -262,4 +261,38 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
   techs: ["Go", "Caché", "Paginación", "MMU", "TLB", "Planificación", "Swap", "Sistemas Distribuidos"],
   github: "https://github.com/nicoScatolon/ssoo-tp-2025-1c",
 },
+  {
+  slug: "metamapa",
+  title: "MetaMapa",
+  description: "Plataforma descentralizada de mapeo colaborativo para la recolección y visualización de hechos.",
+  longDescription: `
+# MetaMapa
+
+> ⚠️ **Documentación en construcción**  
+> Esta sección está siendo elaborada. A continuación se presenta un video demostrativo del despliegue del proyecto.
+
+🏫 *Universidad Tecnológica Nacional – Facultad Regional Buenos Aires (UTN-FRBA)*
+
+📅 Año *2025*
+
+---
+
+## 🎥 Despliegue del Proyecto
+
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/HmwNubMAsCE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+---
+
+
+
+---
+  `,
+
+  media: {
+    type: "image",
+    src: "MetaMapa.png",
+  },
+  techs: ["Java", "Spring Boot", "Thymeleaf", "MySQL", "Dokploy", "Hibernate","JPA", "MultiModulo", "Maven", "JWT", "REST API", "Stateless Auth"],
+  github: "https://github.com/nicoScatolon/ddsi-tp-2025",
+}
 ];
