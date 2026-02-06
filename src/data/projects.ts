@@ -277,7 +277,7 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
 
 ---
 
-## 🎥Entrega Despliegue del Proyecto
+## 🎥Entrega Despliegue
 
 Este video fue presentado como parte de la entrega de despliegue del proyecto, sirve para demostrar su funcionamiento y las características principales implementadas.
 <iframe width="100%" height="500" src="https://www.youtube.com/embed/HmwNubMAsCE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
