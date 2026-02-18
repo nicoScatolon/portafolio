@@ -9,15 +9,25 @@ import Contacts from '../components/Contacts.astro';
 
 <Layout title="Nicolas Scatolon - Portafolio">
   <!-- HERO -->
-  <body class="min-h-screen bg-[linear-gradient(to_bottom,_#101b32_0%,_#172b4e_40%,_#1847ad_100%)] bg-no-repeat [background-attachment:scroll] [background-size:100%_100%]">
+  <body>
       <Summary />
       <Projects />
       <Tecnologys />
       <SoftSkills />
       <Contacts />
-   </body>
+</body>
   
 
 
 
 </Layout>
+
+<style>
+   body {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #101b32 0%, #172b4e 40%, #1847ad 100%);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+   }
+</style>
+
