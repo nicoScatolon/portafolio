@@ -58,24 +58,11 @@
     <!-- Imagen -->
     <div class="relative flex items-center justify-center">
 
-      <!-- Indicador disponible: posicionado arriba, independiente -->
-      <div class="absolute -top-13 flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-        </span>
-        <span class="text-xs font-medium text-emerald-300">Disponible para trabajar</span>
-      </div>
-
       <!-- Foto -->
       <div class="photo-wrapper">
-        <!-- Ring 1: afuera, pulse -->
         <div class="ring-pulse-1"></div>
-        <!-- Ring 2: más afuera, pulse con delay -->
         <div class="ring-pulse-2"></div>
-        <!-- Glow difuso -->
         <div class="photo-glow"></div>
-        <!-- Gradient border + foto -->
         <div class="gradient-border-ring">
           <img
             src="foto-cv.png"
@@ -83,6 +70,15 @@
             class="w-52 h-52 md:w-60 md:h-60 rounded-full object-cover block"
           />
         </div>
+      </div>
+
+      <!-- Indicador disponible: posicionado abajo, independiente -->
+      <div class="absolute -bottom-12 flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span class="text-xs font-medium text-emerald-300">Disponible para trabajar</span>
       </div>
 
     </div>
@@ -96,12 +92,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* tamaño base de la foto + espacio para los rings */
     width: 280px;
     height: 280px;
   }
 
-  /* Borde gradient que gira pegado a la foto */
   .gradient-border-ring {
     position: relative;
     z-index: 10;
@@ -133,7 +127,6 @@
     z-index: 3;
   }
 
-  /* Glow difuso detrás */
   .photo-glow {
     position: absolute;
     inset: -20px;
