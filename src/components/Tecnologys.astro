@@ -1,102 +1,159 @@
 ---
 type TechGroup = {
   title: string;
+  icon: string;
+  accent: string;
   items: string[];
 };
 
 const techGroups: TechGroup[] = [
   {
-    title: "Lenguajes de Programación",
+    title: "Lenguajes",
+    icon: "⌨",
+    accent: "violet",
     items: ["Java", "C", "C++", "Go"],
   },
   {
     title: "Frontend",
+    icon: "◧",
+    accent: "sky",
     items: ["HTML", "CSS", "Astro", "Tailwind CSS"],
   },
   {
     title: "Backend",
+    icon: "⬡",
+    accent: "emerald",
     items: ["Spring Boot", "MySQL", "API REST", "Hibernate", "JPA", "Maven", "Thymeleaf"],
   },
   {
     title: "DevOps & Herramientas",
-    items: ["Git", "Github" ,"Linux", "Dokploy", "Visual Studio Code", "Postman", "Notion", "Obsidian"],
-  },
-  
-  {
-    title: "Conceptos de Desarrollo",
-    items: [
-      "SOLID",
-      "Clean Code",
-      "Arquitectura en Capas",
-      "Microservicios - Monolitos",
-      "REST API",
-      "GraphQL",
-      "Seguridad",
-      "Sesiones y Cookies",
-      "JWT",
-      "Patrones de Diseño",
-      "Modelado UML",
-      "Mockeo de Datos",
-    ],
+    icon: "⚙",
+    accent: "amber",
+    items: ["Git", "Github", "Linux", "Dokploy", "VS Code", "Postman", "Notion", "Obsidian"],
   },
   {
-  title: "Fundamentos Adicionales",
-  items: [
-    "Estructuras de Datos y Algoritmos",
-    "Arquitectura de Sistemas Operativos",
-    "Gestión de Procesos y Concurrencia",
-    "Sincronización y Deadlocks",
-    "Administración de Memoria"
-  ],
-},
+    title: "Conceptos",
+    icon: "◈",
+    accent: "rose",
+    items: ["SOLID", "Clean Code", "Capas", "Microservicios", "REST", "GraphQL", "JWT", "Patrones de Diseño", "UML"],
+  },
+  {
+    title: "Fundamentos",
+    icon: "⬟",
+    accent: "cyan",
+    items: ["EDA", "Sistemas Operativos", "Concurrencia", "Deadlocks", "Gestión de Memoria"],
+  },
 ];
+
+const accentMap: Record<string, { border: string; badge: string; badgeText: string; iconColor: string; dot: string }> = {
+  violet: {
+    border: "border-violet-500/30",
+    badge: "bg-violet-500/10 border border-violet-400/20",
+    badgeText: "text-violet-300",
+    iconColor: "text-violet-400",
+    dot: "bg-violet-500",
+  },
+  sky: {
+    border: "border-sky-500/30",
+    badge: "bg-sky-500/10 border border-sky-400/20",
+    badgeText: "text-sky-300",
+    iconColor: "text-sky-400",
+    dot: "bg-sky-500",
+  },
+  emerald: {
+    border: "border-emerald-500/30",
+    badge: "bg-emerald-500/10 border border-emerald-400/20",
+    badgeText: "text-emerald-300",
+    iconColor: "text-emerald-400",
+    dot: "bg-emerald-500",
+  },
+  amber: {
+    border: "border-amber-500/30",
+    badge: "bg-amber-500/10 border border-amber-400/20",
+    badgeText: "text-amber-300",
+    iconColor: "text-amber-400",
+    dot: "bg-amber-500",
+  },
+  rose: {
+    border: "border-rose-500/30",
+    badge: "bg-rose-500/10 border border-rose-400/20",
+    badgeText: "text-rose-300",
+    iconColor: "text-rose-400",
+    dot: "bg-rose-500",
+  },
+  cyan: {
+    border: "border-cyan-500/30",
+    badge: "bg-cyan-500/10 border border-cyan-400/20",
+    badgeText: "text-cyan-300",
+    iconColor: "text-cyan-400",
+    dot: "bg-cyan-500",
+  },
+};
 ---
 
-<section
-  id="tecnologias"
-  class="max-w-7xl mx-auto px-6 py-16"
->
+<section id="tecnologias" class="max-w-7xl mx-auto px-6 py-20">
+
   <!-- Header -->
   <header class="text-center mb-16">
-    <h2 class="text-4xl md:text-4xl font-bold text-white mb-4">
-      Stack Tecnológico
+  
+    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
+      Mi <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Stack</span>
     </h2>
-    <p class="text-slate-300 text-lg max-w-2xl mx-auto">
-      Las tecnologías que uso para dar vida a mis proyectos
+    <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto mt-5 leading-relaxed">
+      Lenguajes, frameworks y fundamentos que forman
+      mi base técnica como desarrollador backend.
     </p>
   </header>
 
   <!-- Grid -->
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {techGroups.map((group) => (
-      <div
-        class="
-          bg-white/95 backdrop-blur-sm rounded-2xl
-          border border-slate-200/50
-          shadow-lg
-          p-6
-        "
-      >
-        <h3 class="text-lg font-bold text-slate-900 mb-4">
-          {group.title}
-        </h3>
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {techGroups.map((group) => {
+      const a = accentMap[group.accent];
+      return (
+        <div
+          class={`
+            group relative
+            bg-white/[0.03]
+            backdrop-blur-xl
+            rounded-2xl
+            border ${a.border}
+            p-6
+            transition-all duration-300 ease-out
+            cursor-default
+          `}
+        >
+          <!-- Subtle top glow on hover -->
+          <div class="absolute inset-x-0 top-0 h-px rounded-full opacity-0 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-        <div class="flex flex-wrap gap-2">
-          {group.items.map((tech) => (
-            <span
-              class="
-                px-3 py-1.5 text-sm font-medium
-                rounded-lg
-                bg-gradient-to-br from-blue-50 to-indigo-50
-                text-blue-700
-                border border-blue-100
-              "
-            >
-              {tech}
-            </span>
-          ))}
+          <!-- Header row -->
+          <div class="flex items-center gap-3 mb-4">
+            <span class={`text-xl leading-none ${a.iconColor}`}>{group.icon}</span>
+            <h3 class="text-sm font-semibold text-white tracking-wide">{group.title}</h3>
+            <span class={`ml-auto w-1.5 h-1.5 rounded-full ${a.dot} opacity-60`} />
+          </div>
+
+          <!-- Divider -->
+          <div class="h-px bg-white/5 mb-4" />
+
+          <!-- Badges -->
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((tech) => (
+              <span
+                class={`
+                  px-2.5 py-1 text-xs font-medium
+                  rounded-lg
+                  ${a.badge} ${a.badgeText}
+                  transition-colors duration-150
+                  cursor-default select-none
+                `}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
+
 </section>

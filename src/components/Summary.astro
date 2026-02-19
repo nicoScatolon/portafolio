@@ -1,95 +1,161 @@
 <section
   id="inicio"
-  class="
-    min-h-[calc(100vh+40px)]
-    py-16
-    flex items-center justify-center
-  "
+  class="min-h-screen flex items-center px-6 pt-28 pb-20"
 >
+  <div class="max-w-5xl mx-auto w-full grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
 
+    <!-- Texto -->
+    <div class="text-center">
 
-  <div class="text-center px-4 max-w-3xl">
-    <!-- Avatar -->
-    <div class="flex justify-center mb-8">
-      <img
-        src="foto-cv.png"
-        alt="Nicolás Scatolon"
-        class="
-          w-32 h-32 md:w-40 md:h-40
-          rounded-full
-          object-cover
-          border-4 border-blue-500
-          shadow-xl
-        "
-      />
-    </div>
+      <span class="inline-block mb-6 px-4 py-1.5 rounded-full
+                   bg-white/[0.03] border border-white/10
+                   text-xs font-mono tracking-[0.25em] uppercase text-slate-400">
+        Backend · Sistemas · Argentina
+      </span>
 
+      <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight">
+        Nicolás Martín Scatolon
+      </h1>
 
-    <!-- Nombre -->
-    <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-      Nicolás Martín Scatolon
-    </h1>
+      <h2 class="mt-4 text-base text-slate-400 font-medium">
+        Estudiante de Ingeniería en Sistemas de Información
+      </h2>
 
-    <!-- Línea azul -->
-    <div class="w-24 h-1 bg-white mx-auto my-6 rounded-full"></div>
+      <div class="w-10 h-[2px] bg-gradient-to-r from-blue-400 to-cyan-400 mt-4 mb-6 mx-auto"></div>
 
-    <!-- Título -->
-   <h2 class="text-xl md:text-1xl text-white font-medium mb-4">
-      Estudiante de <strong>Ingeniería en Sistemas de Información</strong>
-    </h2>
+      <p class="text-slate-400 text-sm leading-relaxed max-w-xl mx-auto">
+        Formación en diseño y análisis de sistemas, algoritmos y estructuras
+        de datos. Experiencia en desarrollo de software y simulación de
+        sistemas operativos, incluyendo gestión de memoria y concurrencia.
+      </p>
 
-    <!-- Descripción -->
-    <p class="text-gray-300 text-sm md:text-[0.95rem] leading-relaxed">
-        Con formación en diseño y análisis de sistemas,
-        paradigmas de programación, algoritmos y estructuras de datos.
-        Experiencia académica en desarrollo de soluciones
-        de software y funcionalidades de sistemas operativos, con apertura a distintos ambientes de la ingeniería en sistemas de información.
-    </p>
+      <div class="mt-8 flex flex-wrap gap-3 justify-center">
 
-    <!-- Botones -->
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a
-        href="#contacto"
-        class="flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 text-white font-medium
-               hover:bg-blue-500 transition"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-mail" viewBox="0 0 24 24"><path fill="none" stroke="none" d="M0 0h24v24H0z"/><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>
-        <strong>Contáctame</strong>
-      </a>
+        <a href="#contacto" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-300 text-sm font-medium hover:bg-blue-500/20 hover:border-blue-400/40 transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>
+          Contáctame
+        </a>
 
-      <a
-        href="https://github.com/nicoScatolon"
-        class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 text-gray-300
-          bg-white/10 hover:bg-gray-700 hover:text-white transition"
-      >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-github" viewBox="0 0 24 24"><path fill="none" stroke="none" d="M0 0h24v24H0z"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-      <strong>GitHub</strong>
-      </a>
+        <a href="https://github.com/nicoScatolon" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-300 text-sm font-medium hover:bg-white/[0.07] hover:border-white/20 hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          GitHub
+        </a>
 
-      <a
-        href="https://www.linkedin.com/in/nicolasscatolon"
-        class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 text-gray-300
-          bg-white/10 hover:bg-gray-700 hover:text-white transition"
-      >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin" viewBox="0 0 24 24"><path fill="none" stroke="none" d="M0 0h24v24H0z"/><path d="M8 11v5m0-8v.01M12 16v-5m4 5v-3a2 2 0 1 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg>
-      <strong>LinkedIn</strong>
-      </a>
+        <a href="https://www.linkedin.com/in/nicolasscatolon" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-300 text-sm font-medium hover:bg-white/[0.07] hover:border-white/20 hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 11v5m0-8v.01M12 16v-5m4 5v-3a2 2 0 1 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg>
+          LinkedIn
+        </a>
 
-      <a
-        href="Nicolas-Scatolon-CV.pdf"
-        target="_blank"
-        rel="noopener"
-        class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 text-gray-300
-          bg-white/10 hover:bg-gray-700 hover:text-white transition"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-file-type-pdf" viewBox="0 0 24 24"><path fill="none" stroke="none" d="M0 0h24v24H0z"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v4M5 18h1.5a1.5 1.5 0 0 0 0-3H5v6m12-3h2m1-3h-3v6m-6-6v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z"/></svg>
-        <strong>Curriculum</strong>
-      </a>
+        <a href="Nicolas-Scatolon-CV.pdf" target="_blank" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-300 text-sm font-medium hover:bg-white/[0.07] hover:border-white/20 hover:text-white transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v4M5 18h1.5a1.5 1.5 0 0 0 0-3H5v6m12-3h2m1-3h-3v6m-6-6v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z"/></svg>
+          CV
+        </a>
 
+      </div>
 
     </div>
 
-    
+    <!-- Imagen -->
+    <div class="relative flex items-center justify-center">
+
+      <!-- Indicador disponible: posicionado arriba, independiente -->
+      <div class="absolute -top-13 flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span class="text-xs font-medium text-emerald-300">Disponible para trabajar</span>
+      </div>
+
+      <!-- Foto -->
+      <div class="photo-wrapper">
+        <!-- Ring 1: afuera, pulse -->
+        <div class="ring-pulse-1"></div>
+        <!-- Ring 2: más afuera, pulse con delay -->
+        <div class="ring-pulse-2"></div>
+        <!-- Glow difuso -->
+        <div class="photo-glow"></div>
+        <!-- Gradient border + foto -->
+        <div class="gradient-border-ring">
+          <img
+            src="foto-cv.png"
+            alt="Nicolás Scatolon"
+            class="w-52 h-52 md:w-60 md:h-60 rounded-full object-cover block"
+          />
+        </div>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
+<style>
+  .photo-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* tamaño base de la foto + espacio para los rings */
+    width: 280px;
+    height: 280px;
+  }
+
+  /* Borde gradient que gira pegado a la foto */
+  .gradient-border-ring {
+    position: relative;
+    z-index: 10;
+    padding: 2.5px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4, #818cf8, #3b82f6);
+    background-size: 300% 300%;
+    animation: gradient-rotate 4s linear infinite;
+    box-shadow:
+      0 0 20px rgba(59, 130, 246, 0.4),
+      0 0 40px rgba(6, 182, 212, 0.2);
+  }
+
+  .ring-pulse-1 {
+    position: absolute;
+    inset: 3px;
+    border-radius: 9999px;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    animation: ring-fade 2.5s ease-in-out infinite;
+    z-index: 4;
+  }
+
+  .ring-pulse-2 {
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    animation: ring-fade 2.5s ease-in-out 0.8s infinite;
+    z-index: 3;
+  }
+
+  /* Glow difuso detrás */
+  .photo-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(59,130,246,0.25) 0%, rgba(6,182,212,0.1) 50%, transparent 70%);
+    z-index: 1;
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes gradient-rotate {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes ring-fade {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 0.1; }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.05); }
+  }
+</style>

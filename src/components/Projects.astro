@@ -3,36 +3,40 @@ import { projects } from "../data/projects";
 import ProjectModal from "./ProjectModal.astro";
 ---
 
-<section id="proyectos" class="max-w-7xl mx-auto px-6 py-16">
+<section id="proyectos" class="max-w-7xl mx-auto px-6 py-20">
+
+  <!-- Header -->
   <header class="text-center mb-16">
-    <h2 class="text-4xl md:text-4xl font-bold text-white mb-4">
-      Mis Proyectos
+    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
+      Mis <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Proyectos</span>
     </h2>
-    <p class="text-slate-300 text-lg max-w-2xl mx-auto">
-      Proyectos que reflejan mi experiencia en desarrollo web y diseño
+    <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto mt-5 leading-relaxed">
+      Aplicaciones y sistemas desarrollados como parte de mi formación y práctica profesional.
     </p>
   </header>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  <!-- Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
     {
       projects.map((project) => (
         <button
           data-modal={`modal-${project.slug}`}
           data-project={JSON.stringify(project)}
-          class="project-card group block rounded-3xl overflow-hidden border border-slate-200/50 bg-white hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 w-full text-left cursor-pointer"
+          class="project-card relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden w-full text-left cursor-pointer hover:bg-white/[0.06] hover:border-white/20 transition-colors duration-200"
         >
-          <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+          <!-- Media -->
+          <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
             {project.media.type === "image" ? (
               <img
                 src={project.media.src}
                 alt={project.title}
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                class="w-full h-full object-cover opacity-80"
               />
             ) : (
               <video
                 src={project.media.src}
                 poster={project.media.poster}
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover opacity-80"
                 autoplay
                 muted
                 loop
@@ -41,22 +45,23 @@ import ProjectModal from "./ProjectModal.astro";
             )}
           </div>
 
-          <div class="p-6">
-            <h3 class="text-xl font-semibold mb-2 text-slate-900 group-hover:text-blue-600 transition-colors">
-              {project.title}
-            </h3>
+          <!-- Divider -->
+          <div class="h-px bg-white/5" />
 
-            <p class="text-slate-600 mb-4 text-sm line-clamp-2">
+          <!-- Info -->
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <h3 class="text-sm font-semibold text-white tracking-wide">
+                {project.title}
+              </h3>
+              <!-- Arrow icon -->
+              <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/>
+              </svg>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">
               {project.description}
             </p>
-
-            <div class="flex flex-wrap gap-2">
-              {project.techs.map((tech) => (
-                <span class="px-3 py-1 text-xs rounded-full border border-slate-200 text-slate-700 bg-slate-50">
-                  {tech}
-                </span>
-              ))}
-            </div>
           </div>
         </button>
       ))
@@ -101,78 +106,62 @@ import ProjectModal from "./ProjectModal.astro";
         );
 
         if (modal && modalContent) {
-          // Convertir Markdown a HTML
           const htmlContent = marked.parse(projectData.longDescription);
 
           modalContent.innerHTML = `
-            <div class="relative">
-              <!-- Header con imagen/video -->
-              <div class="relative h-[400px] overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+            <div class="relative" style="color: #e2e8f0;">
+              <!-- Media header -->
+              <div class="relative h-72 md:h-96 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
                 ${
                   projectData.media.type === "image"
-                    ? `<img 
-                        src="${projectData.media.src}" 
-                        alt="${projectData.title}" 
-                        class="w-full h-full object-cover opacity-90"
-                      />`
-                    : `<video 
-                        src="${projectData.media.src}" 
-                        poster="${projectData.media.poster || ""}" 
-                        class="w-full h-full object-cover opacity-90" 
-                        controls
-                        playsinline
-                      ></video>`
+                    ? `<img src="${projectData.media.src}" alt="${projectData.title}" class="w-full h-full object-cover opacity-80"/>`
+                    : `<video src="${projectData.media.src}" poster="${projectData.media.poster || ""}" class="w-full h-full object-cover opacity-80" controls playsinline></video>`
                 }
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
-                
-                <!-- Título sobre la imagen -->
-                <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-                  <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-lg">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+
+                <!-- Title overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-8">
+                  <h2 style="color: white; font-size: 2rem; font-weight: 700; line-height: 1.2;">
                     ${projectData.title}
                   </h2>
                 </div>
               </div>
 
-              <!-- Contenido -->
-              <div class="p-8 md:p-12 space-y-8">
-                
-                <!-- Descripción larga en Markdown -->
-                <div class="markdown-content prose prose-slate max-w-none">
+              <!-- Divider -->
+              <div style="height: 1px; background: rgba(255,255,255,0.05);"></div>
+
+              <!-- Content -->
+              <div style="padding: 2.5rem; background: #0d1117; color: #cbd5e1; display: flex; flex-direction: column; gap: 2rem;">
+
+                <!-- Long description -->
+                <div class="markdown-content">
                   ${htmlContent}
                 </div>
 
-                <!-- Tecnologías -->
-                <div class="space-y-4 pt-6 border-t border-slate-200">
-                  <h3 class="text-xl font-semibold text-slate-900 flex items-center gap-2">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                    </svg>
-                    Stack Tecnológico
-                  </h3>
-                  <div class="flex flex-wrap gap-3">
+                <!-- Stack -->
+                <div style="padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                    <span style="color: #60a5fa; font-size: 1rem;">⬡</span>
+                    <h3 style="color: white; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.025em;">Stack Tecnológico</h3>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                     ${projectData.techs
                       .map(
                         (tech: string) => `
-                      <span class="px-5 py-2.5 text-sm font-medium rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-blue-700">
+                      <span style="padding: 0.25rem 0.625rem; font-size: 0.75rem; font-weight: 500; border-radius: 0.5rem; background: rgba(59,130,246,0.1); border: 1px solid rgba(96,165,250,0.2); color: #93c5fd;">
                         ${tech}
-                      </span>
-                    `
+                      </span>`
                       )
                       .join("")}
                   </div>
                 </div>
 
-                <!-- Botones de acción -->
-                <div class="flex flex-wrap gap-4 pt-6">
+                <!-- Actions -->
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
                   ${
                     projectData.demo
-                      ? `<a 
-                          href="${projectData.demo}" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                        >
-                          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      ? `<a href="${projectData.demo}" target="_blank" rel="noopener noreferrer" class="modal-demo-btn">
+                          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                           </svg>
                           Ver Demo
@@ -181,13 +170,8 @@ import ProjectModal from "./ProjectModal.astro";
                   }
                   ${
                     projectData.github
-                      ? `<a 
-                          href="${projectData.github}" 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                        >
-                          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      ? `<a href="${projectData.github}" target="_blank" rel="noopener noreferrer" class="modal-github-btn">
+                          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
                             <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
                           </svg>
                           Ver en GitHub
@@ -199,7 +183,6 @@ import ProjectModal from "./ProjectModal.astro";
             </div>
           `;
 
-          // Mostrar modal con animación
           modal.classList.remove("hidden");
           modal.classList.add("flex");
           setTimeout(() => {

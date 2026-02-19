@@ -1,15 +1,12 @@
 ---
 const YOUR_EMAIL = "6a523e072db1bd97c7ee5fc2a73d3438";
 
-
 type ContactIcon = 'email' | 'phone' | 'location';
-type ContactColor = 'blue' | 'green' | 'red';
 
 interface ContactInfo {
   icon: ContactIcon;
   label: string;
   value: string;
-  color: ContactColor;
 }
 
 const contactInfo: ContactInfo[] = [
@@ -17,82 +14,71 @@ const contactInfo: ContactInfo[] = [
     icon: "email",
     label: "Email",
     value: "nicolasscatolon01@gmail.com",
-    color: "blue",
   },
   {
     icon: "phone",
     label: "Teléfono",
     value: "+54 9 11 4448 2431",
-    color: "green",
   },
   {
     icon: "location",
     label: "Ubicación",
     value: "Monte Grande, Buenos Aires, Argentina",
-    color: "red",
   },
 ];
 
-// Mapeo de iconos SVG
 const icons: Record<ContactIcon, string> = {
   email: `<path d="M22 7.535V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7.535l10 6.6z"/><path d="M19 4H5a3 3 0 0 0-2.555 1.427L12 11.797l9.555-6.37A3 3 0 0 0 19 4"/>`,
   phone: `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,
   location: `<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>`
 };
-
-// Mapeo de colores
-const colorClasses: Record<ContactColor, string> = {
-  blue: 'bg-blue-50 text-blue-600',
-  green: 'bg-green-50 text-green-600',
-  red: 'bg-red-50 text-red-600'
-};
 ---
 
 <section id="contacto" class="min-h-[calc(100vh-80px)] flex flex-col justify-center">
-  <div class="max-w-6xl mx-auto px-6 py-6 w-full">
+  <div class="max-w-6xl mx-auto px-6 py-16 w-full">
 
-    <header class="text-center mb-16">
-      <h2 class="text-4xl md:text-4xl font-bold text-white mb-4 mt-8">
-        Contactame
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
+        <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Contacto</span>
       </h2>
-      <p class="text-slate-300 text-lg max-w-2xl mx-auto">
-        Estoy buscando nuevas oportunidades laborales donde pueda aportar valor y seguir desarrollándome profesionalmente
+      <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto mt-5 leading-relaxed">
+        Estoy buscando nuevas oportunidades donde pueda aportar valor y seguir desarrollándome profesionalmente.
       </p>
     </header>
 
     <!-- Content -->
-    <div class="grid lg:grid-cols-2 gap-8 items-start">
-      
+    <div class="grid lg:grid-cols-2 gap-6 items-start">
+
       <!-- Info cards -->
       <div class="space-y-3">
         {contactInfo.map((info) => (
-          <div class="flex items-center gap-3 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-slate-200/50">
-            <div class={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${colorClasses[info.color]}`}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" set:html={icons[info.icon]} />
+          <div class="flex items-center gap-4 bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 p-5">
+            <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-400/20 flex items-center justify-center text-blue-400 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" set:html={icons[info.icon]} />
             </div>
             <div class="min-w-0">
-              <p class="font-semibold text-slate-900 text-sm">{info.label}</p>
-              <p class="text-slate-600 text-sm truncate">{info.value}</p>
+              <p class="text-xs text-slate-400 font-mono tracking-wider uppercase mb-0.5">{info.label}</p>
+              <p class="text-sm text-slate-200 truncate">{info.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <!-- Form usando FormSubmit con iframe oculto -->
-      <form 
+      <!-- Form -->
+      <form
         id="contact-form"
         action={`https://formsubmit.co/${YOUR_EMAIL}`}
         method="POST"
         target="hidden-iframe"
-        class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-slate-200/50 space-y-4"
+        class="bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 p-6 space-y-4"
       >
-        <!-- Campos ocultos de FormSubmit -->
         <input type="hidden" name="_subject" value="Nuevo contacto desde portafolio" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
-        
+
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+          <label class="block text-xs font-mono tracking-wider uppercase text-slate-400 mb-2">
             Nombre
           </label>
           <input
@@ -100,14 +86,15 @@ const colorClasses: Record<ContactColor, string> = {
             name="nombre"
             required
             placeholder="Nombre y Apellido"
-            class="w-full rounded-lg border border-slate-300 px-4 py-2.5
-                   text-slate-900 placeholder-slate-400
-                   focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5
+                   text-sm text-slate-200 placeholder-slate-400
+                   focus:outline-none focus:border-blue-400/40 focus:bg-white/[0.07]
+                   transition-colors duration-200"
           />
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+          <label class="block text-xs font-mono tracking-wider uppercase text-slate-400 mb-2">
             Email
           </label>
           <input
@@ -115,14 +102,15 @@ const colorClasses: Record<ContactColor, string> = {
             name="email"
             required
             placeholder="email@example.com"
-            class="w-full rounded-lg border border-slate-300 px-4 py-2.5
-                   text-slate-900 placeholder-slate-400
-                   focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5
+                   text-sm text-slate-200 placeholder-slate-400
+                   focus:outline-none focus:border-blue-400/40 focus:bg-white/[0.07]
+                   transition-colors duration-200"
           />
         </div>
 
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+          <label class="block text-xs font-mono tracking-wider uppercase text-slate-400 mb-2">
             Mensaje
           </label>
           <textarea
@@ -130,29 +118,32 @@ const colorClasses: Record<ContactColor, string> = {
             required
             rows="4"
             placeholder="Contame sobre lo que estás buscando..."
-            class="w-full rounded-lg border border-slate-300 px-4 py-2.5
-                   text-slate-900 placeholder-slate-400
-                   focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+            class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5
+                   text-sm text-slate-200 placeholder-slate-400
+                   focus:outline-none focus:border-blue-400/40 focus:bg-white/[0.07]
+                   transition-colors duration-200 resize-none"
           ></textarea>
         </div>
+
+        <!-- Divider -->
+        <div class="h-px bg-white/5" />
 
         <button
           type="submit"
           id="submit-btn"
-          class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 
-                 text-white font-semibold py-3 rounded-lg transition-all duration-300
-                 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full bg-blue-500/10 border border-blue-400/20 text-blue-300
+                 text-sm font-semibold py-3 rounded-xl cursor-pointer
+                 hover:bg-blue-500/20 hover:border-blue-400/40
+                 transition-colors duration-200
+                 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Enviar Mensaje
         </button>
 
-        <p id="form-message" class="text-sm text-center hidden"></p>
-
+        <p id="form-message" class="text-xs text-center hidden"></p>
       </form>
 
-      <!-- Iframe oculto para capturar la respuesta -->
       <iframe name="hidden-iframe" class="hidden"></iframe>
-
     </div>
   </div>
 </section>
@@ -163,24 +154,18 @@ const colorClasses: Record<ContactColor, string> = {
   const message = document.getElementById('form-message') as HTMLParagraphElement;
 
   form?.addEventListener('submit', () => {
-    // Deshabilitar botón
     submitBtn.disabled = true;
     submitBtn.textContent = 'Enviando...';
-    
-    // Mostrar mensaje de éxito después de un momento
+
     setTimeout(() => {
       message.textContent = '✓ ¡Mensaje enviado! Te responderé pronto.';
-      message.className = 'text-sm text-center text-green-600 font-medium bg-green-50 py-3 rounded-lg';
+      message.className = 'text-xs text-center text-emerald-400 font-mono tracking-wide';
       message.classList.remove('hidden');
-      
-      // Limpiar formulario
+
       form.reset();
-      
-      // Rehabilitar botón
       submitBtn.disabled = false;
       submitBtn.textContent = 'Enviar Mensaje';
-      
-      // Ocultar mensaje después de 5 segundos
+
       setTimeout(() => {
         message.classList.add('hidden');
       }, 5000);
