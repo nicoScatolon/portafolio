@@ -2,16 +2,17 @@
 export interface Project {
   slug: string;
   title: string;
-  description: string; // Descripción corta para la tarjeta
-  longDescription: string; // Descripción larga en formato Markdown
+  description: string;
+  longDescription: string;
   media: {
     type: "image" | "video";
     src: string;
     poster?: string;
+    position?: string; // e.g. "top", "center", "bottom", "50% 30%"
   };
   techs: string[];
-  github?: string; // URL del repositorio de GitHub
-  demo?: string; // URL del demo en vivo (opcional)
+  github?: string;
+  demo?: string;
 }
 
 export const projects: Project[] = [
@@ -137,6 +138,7 @@ Este componente representa el núcleo persistente del sistema y permite estudiar
     media: {
       type: "image",
       src: "Master-Of-Files.png",
+      position: "80% 20%",
     },
     techs: ["C", "Sockets", "Sistemas Distribuidos", "File Systems", "Concurrencia", "Paginación", "LRU", "CLOCK-M"],
     github: "https://github.com/nicoScatolon/ssoo-tp-2025-2c",
@@ -257,6 +259,7 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
   media: {
     type: "image",
     src: "The-Rise-of-Gopher.png",
+    position: "80% 20%",
   },
   techs: ["Go", "Caché", "Paginación", "MMU", "TLB", "Planificación", "Swap", "Sistemas Distribuidos"],
   github: "https://github.com/nicoScatolon/ssoo-tp-2025-1c",
@@ -292,6 +295,7 @@ Este video fue presentado como parte de la entrega de despliegue del proyecto, s
   media: {
     type: "image",
     src: "MetaMapa.png",
+    position: "top",
   },
   techs: ["Java", "Spring Boot", "Thymeleaf", "MySQL", "Dokploy", "Hibernate","JPA", "MultiModulo", "Maven", "JWT", "REST API", "Stateless Auth"],
   github: "https://github.com/nicoScatolon/ddsi-tp-2025",

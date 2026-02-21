@@ -1,17 +1,25 @@
 ---
 import { projects } from "../data/projects";
 import ProjectModal from "./ProjectModal.astro";
+
+// Posición por defecto por proyecto - ajustá según tus imágenes
+const mediaPositions: Record<string, string> = {
+  // Ejemplos - completá con los slugs de tus proyectos:
+  // "mi-proyecto": "object-top",
+  // "otro-proyecto": "object-center",
+};
 ---
 
 <section id="proyectos" class="max-w-7xl mx-auto px-6 py-20">
 
   <!-- Header -->
   <header class="text-center mb-16">
+
     <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
       Mis <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Proyectos</span>
     </h2>
     <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto mt-5 leading-relaxed">
-      Aplicaciones y sistemas desarrollados como parte de mi formación y práctica profesional.
+      Aplicaciones y sistemas desarrollados como parte de mi formación.
     </p>
   </header>
 
@@ -31,6 +39,7 @@ import ProjectModal from "./ProjectModal.astro";
                 src={project.media.src}
                 alt={project.title}
                 class="w-full h-full object-cover opacity-80"
+                style={`object-position: ${project.media.position ?? "top"}`}
               />
             ) : (
               <video
@@ -84,6 +93,7 @@ import ProjectModal from "./ProjectModal.astro";
       type: "image" | "video";
       src: string;
       poster?: string;
+      position?: string;
     };
     github?: string;
     demo?: string;
@@ -114,7 +124,7 @@ import ProjectModal from "./ProjectModal.astro";
               <div class="relative h-72 md:h-96 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
                 ${
                   projectData.media.type === "image"
-                    ? `<img src="${projectData.media.src}" alt="${projectData.title}" class="w-full h-full object-cover opacity-80"/>`
+                    ? `<img src="${projectData.media.src}" alt="${projectData.title}" class="w-full h-full object-cover opacity-80" style="object-position: ${projectData.media.position ?? 'top'}"/>`
                     : `<video src="${projectData.media.src}" poster="${projectData.media.poster || ""}" class="w-full h-full object-cover opacity-80" controls playsinline></video>`
                 }
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
