@@ -271,25 +271,106 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
   longDescription: `
 # MetaMapa
 
-> ⚠️ **Documentación en construcción**  
-> Esta sección está siendo elaborada. A continuación se presenta un video demostrativo del despliegue del proyecto.
-
-🏫 *Universidad Tecnológica Nacional – Facultad Regional Buenos Aires (UTN-FRBA)*
-
+🏫 *Universidad Tecnológica Nacional – Facultad Regional Buenos Aires (UTN-FRBA)*  
 📅 Año *2025*
 
 ---
 
-## 🎥Entrega Despliegue
+## Introducción
 
-Este video fue presentado como parte de la entrega de despliegue del proyecto, sirve para demostrar su funcionamiento y las características principales implementadas.
+**Metamapa** es un centro de almacenamiento, procesamiento y distribución de **hechos** que ocurren en el país. Funciona como un portal de noticias nacional colaborativo, donde cualquier usuario puede aportar información que posteriormente es validada por un equipo de moderación.
+
+El core del sistema radica en su capacidad de ingestar datos desde tres orígenes distintos y normalizarlos para que el sistema los consuma y visualice de manera uniforme:
+
+- **Fuentes Estáticas**: Archivos estáticos (ej. CSV) cargados por moderadores.
+- **Fuentes Dinámicas**: Los usuarios identificados cargan hechos detallados (ubicación, fecha, multimedia). Requieren revisión manual.
+- **Fuentes Proxy**: Integración con APIs de servicios externos en tiempo real. No se persisten en nuestra base de datos.
+
+---
+
+## Arquitectura y Servicios
+
+![Arquitectura del Sistema de Agregación](/diagramaArquitectura.png)
+
+- **Servicio de Agregación**: Motor principal que solicita periódicamente los hechos a las distintas fuentes y los normaliza.
+- **Servicio de Usuarios**: Gestiona el ciclo de vida de las identidades. Arquitectura **stateless** con **JWT**.
+- **File System**: Persiste y organiza archivos físicos (CSV, multimedia), exponiendo URLs públicas.
+- **Servicio de Estadísticas**: Procesa grandes volúmenes de datos para analizar el comportamiento del sistema.
+- **Cliente Gráfico**: Interfaz liviana sin lógica de negocio compleja, renderizando datos expuestos por las APIs.
+
+---
+
+## Experiencia del Usuario
+
+![Landing Page y Mapa Principal](/landing-page.png)
+
+### Navegación y Exploración
+- **Landing Page**: Muestra una selección curada de hechos y colecciones destacadas.
+- **Explorar Hechos**: Grilla con todos los hechos activos, con filtros por Provincia, Categoría, Etiquetas, Fecha y Fuente.
+- **Modos en Colecciones**: *Irrestricta* (todos los hechos) o *Curada* (con algoritmo de consenso).
+
+![Página explorar hechos](/explore.png)
+
+### Gestión de Hechos
+- **Creación**: Título, fecha, descripción, categoría, geolocalización (manual o por mapa interactivo con Leaflet) y multimedia.
+- **Multimedia**: Soporte para audio, video, imágenes y documentos. La primera imagen se asigna como portada.
+- **Privacidad**: Opción de publicar como anónimo.
+- **Vista de Detalle**: Metadata completa, galería multimedia, mapa de ubicación y autor. Editable dentro de los primeros 7 días.
+
+### El Mapa Interactivo
+
+![Widget de Leaflet con Clústeres de Hechos](/map.png)
+
+Optimizaciones implementadas ante el alto volumen de datos:
+1. **Queries optimizadas**: Endpoint específico que proyecta solo los atributos necesarios para el mapa (ID, título, lat/long).
+2. **Caché en cliente**: TTL de 30 minutos para evitar saturar el backend.
+3. **Renderizado diferido por provincia**: El mapa fuerza al usuario a hacer zoom sobre una provincia antes de cargar sus pines.
+
+---
+
+## Moderación y Consenso
+
+### Solicitudes de Eliminación
+Cualquier usuario puede reportar hechos erróneos. Un algoritmo evalúa las solicitudes para filtrar reportes basura.
+
+### Algoritmos de Consenso
+
+![Página de Colecciones](/colecciones.png)
+
+Utilizados en las "Colecciones Curadas" para cruzar información de distintas fuentes:
+- **Ninguno**: Pasan todos los hechos.
+- **Absoluto**: El hecho debe estar presente en *todas* las fuentes.
+- **Mayoría Simple**: El hecho debe existir en al menos el 50% de las fuentes.
+- **Múltiple Mención**: Al menos dos fuentes deben contenerlo, sin contradicciones entre el resto.
+
+---
+
+## Panel de Administración
+
+![Dashboard de Administración](/panel-admin.png)
+
+Acceso restringido a roles ADMIN y SUPER_ADMIN:
+- **Estadísticas**: Métricas globales por provincia, categoría y ratio de spam.
+- **Gestión de Hechos**: Inbox de moderación para aceptar, rechazar o devolver con sugerencias.
+- **Gestión de Fuentes**: Importación de CSV y configuración de APIs externas.
+- **Gestión de Colecciones**: ABM de categorías y equivalencias semánticas (ej. "lluvia" = "llovizna").
+- **Acciones Avanzadas (Super Admin)**: Alta de admins, curación manual, actualización de fuentes y limpieza de métricas.
+
+---
+
+## Video Demostrativo
+
 <iframe width="100%" height="500" src="https://www.youtube.com/embed/HmwNubMAsCE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ---
 
+## Integrantes
 
-
----
+- Lucio De Goñi
+- Ignacio Martín Jubilla
+- Gonzalo Pinto Irigoyen
+- Nicolás Martín Scatolon
+- Ignacio Tomás Vila
   `,
 
   media: {
@@ -297,7 +378,7 @@ Este video fue presentado como parte de la entrega de despliegue del proyecto, s
     src: "MetaMapa.png",
     position: "top",
   },
-  techs: ["Java", "Spring Boot", "Thymeleaf", "MySQL", "Dokploy", "Hibernate","JPA", "MultiModulo", "Maven", "JWT", "REST API", "Stateless Auth"],
+  techs: ["Java", "Spring Boot", "Thymeleaf", "MySQL", "Dokploy", "Hibernate", "JPA", "MultiModulo", "Maven", "JWT", "REST API", "Stateless Auth"],
   github: "https://github.com/nicoScatolon/ddsi-tp-2025",
 }
 ];
