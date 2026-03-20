@@ -274,6 +274,7 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
 🏫 *Universidad Tecnológica Nacional – Facultad Regional Buenos Aires (UTN-FRBA)*  
 📅 Año *2025*
 
+**Aclaración: ** Leer el README del repositorio, está mas detallado y contiene imágenes a diferencia de esta descripción.
 ---
 
 ## Introducción
@@ -290,7 +291,6 @@ El core del sistema radica en su capacidad de ingestar datos desde tres orígene
 
 ## Arquitectura y Servicios
 
-![Arquitectura del Sistema de Agregación](/diagramaArquitectura.png)
 
 - **Servicio de Agregación**: Motor principal que solicita periódicamente los hechos a las distintas fuentes y los normaliza.
 - **Servicio de Usuarios**: Gestiona el ciclo de vida de las identidades. Arquitectura **stateless** con **JWT**.
@@ -302,14 +302,12 @@ El core del sistema radica en su capacidad de ingestar datos desde tres orígene
 
 ## Experiencia del Usuario
 
-![Landing Page y Mapa Principal](public/landing-page.png)
 
 ### Navegación y Exploración
 - **Landing Page**: Muestra una selección curada de hechos y colecciones destacadas.
 - **Explorar Hechos**: Grilla con todos los hechos activos, con filtros por Provincia, Categoría, Etiquetas, Fecha y Fuente.
 - **Modos en Colecciones**: *Irrestricta* (todos los hechos) o *Curada* (con algoritmo de consenso).
 
-![Página explorar hechos](public/explore.png)
 
 ### Gestión de Hechos
 - **Creación**: Título, fecha, descripción, categoría, geolocalización (manual o por mapa interactivo con Leaflet) y multimedia.
@@ -319,7 +317,6 @@ El core del sistema radica en su capacidad de ingestar datos desde tres orígene
 
 ### El Mapa Interactivo
 
-![Widget de Leaflet con Clústeres de Hechos](public/map.png)
 
 Optimizaciones implementadas ante el alto volumen de datos:
 1. **Queries optimizadas**: Endpoint específico que proyecta solo los atributos necesarios para el mapa (ID, título, lat/long).
@@ -335,7 +332,6 @@ Cualquier usuario puede reportar hechos erróneos. Un algoritmo evalúa las soli
 
 ### Algoritmos de Consenso
 
-![Página de Colecciones](public/colecciones.png)
 
 Utilizados en las "Colecciones Curadas" para cruzar información de distintas fuentes:
 - **Ninguno**: Pasan todos los hechos.
@@ -347,7 +343,6 @@ Utilizados en las "Colecciones Curadas" para cruzar información de distintas fu
 
 ## Panel de Administración
 
-![Dashboard de Administración](public/panel-admin.png)
 
 Acceso restringido a roles ADMIN y SUPER_ADMIN:
 - **Estadísticas**: Métricas globales por provincia, categoría y ratio de spam.
