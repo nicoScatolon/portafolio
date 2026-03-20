@@ -274,7 +274,7 @@ Cada módulo de I/O representa un **dispositivo independiente** capaz de ejecuta
 🏫 *Universidad Tecnológica Nacional – Facultad Regional Buenos Aires (UTN-FRBA)*  
 📅 Año *2025*
 
-**Aclaración: ** Leer el README del repositorio, está mas detallado y contiene imágenes a diferencia de esta descripción.
+> 📖 Esta descripción es un resumen. Para más detalle, imágenes y documentación completa consultá el [README del repositorio](https://github.com/nicoScatolon/ddsi-tp-2025).
 ---
 
 ## Introducción
