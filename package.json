@@ -6,17 +6,22 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:github": "tsx scripts/sync-github.ts"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.2.7",
     "@fontsource/public-sans": "^5.2.7",
     "astro": "^5.16.6",
-    "marked": "^17.0.1"
+    "marked": "^17.0.1",
+    "shiki": "^3.21.0",
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
-    "tailwindcss": "^4.1.18"
+    "@types/node": "^26.6.12",
+    "tailwindcss": "^4.1.18",
+    "tsx": "^4.19.3"
   }
 }

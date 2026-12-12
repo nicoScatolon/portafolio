@@ -1,20 +1,10 @@
 ---
-import { projects } from "../data/projects";
-import ProjectModal from "./ProjectModal.astro";
-
-// Posición por defecto por proyecto - ajustá según tus imágenes
-const mediaPositions: Record<string, string> = {
-  // Ejemplos - completá con los slugs de tus proyectos:
-  // "mi-proyecto": "object-top",
-  // "otro-proyecto": "object-center",
-};
+import { projects, resolveAssetUrl } from "../data/projects";
 ---
 
 <section id="proyectos" class="max-w-7xl mx-auto px-6 py-20">
-
   <!-- Header -->
   <header class="text-center mb-16">
-
     <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
       Mis <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Proyectos</span>
     </h2>
@@ -27,30 +17,39 @@ const mediaPositions: Record<string, string> = {
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
     {
       projects.map((project) => (
-        <button
-          data-modal={`modal-${project.slug}`}
-          data-project={JSON.stringify(project)}
-          class="project-card relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden w-full text-left cursor-pointer hover:bg-white/[0.06] hover:border-white/20 transition-colors duration-200"
+        <a
+          href={`${import.meta.env.BASE_URL}projects/${project.slug}`}
+          class="group project-card flex flex-col relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden w-full text-left hover:bg-white/[0.06] hover:border-white/20 transition-colors duration-200"
         >
           <!-- Media -->
           <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
-            {project.media.type === "image" ? (
-              <img
-                src={project.media.src}
-                alt={project.title}
-                class="w-full h-full object-cover opacity-80"
-                style={`object-position: ${project.media.position ?? "top"}`}
-              />
+            {project.media ? (
+              project.media.type === "image" ? (
+                <img
+                  src={resolveAssetUrl(project.media.src)}
+                  alt={project.title}
+                  class="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition-all duration-300"
+                  style={`object-position: ${project.media.position ?? "top"}`}
+                />
+              ) : (
+                <video
+                  src={resolveAssetUrl(project.media.src)}
+                  poster={project.media.poster ? resolveAssetUrl(project.media.poster) : undefined}
+                  class="w-full h-full object-cover opacity-80"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                />
+              )
             ) : (
-              <video
-                src={project.media.src}
-                poster={project.media.poster}
-                class="w-full h-full object-cover opacity-80"
-                autoplay
-                muted
-                loop
-                playsinline
-              />
+              <div class="w-full h-full flex flex-col justify-between p-5 bg-gradient-to-br from-slate-900 via-[#0f1c33] to-slate-900">
+                <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
+                  <span class="text-blue-400">⬡</span>
+                  {project.repo}
+                </span>
+                <p class="text-xs font-mono text-slate-500">README.md · Artículo técnico</p>
+              </div>
             )}
           </div>
 
@@ -58,149 +57,38 @@ const mediaPositions: Record<string, string> = {
           <div class="h-px bg-white/5" />
 
           <!-- Info -->
-          <div class="p-5">
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <h3 class="text-sm font-semibold text-white tracking-wide">
-                {project.title}
-              </h3>
-              <!-- Arrow icon -->
-              <svg class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10"/>
-              </svg>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <h3 class="text-sm font-semibold text-white tracking-wide group-hover:text-blue-300 transition-colors">
+                  {project.title}
+                </h3>
+                <svg class="w-4 h-4 text-slate-500 group-hover:text-blue-400 shrink-0 mt-0.5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </div>
+              <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">
+                {project.description}
+              </p>
             </div>
-            <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">
-              {project.description}
-            </p>
+
+            {project.techs.length > 0 && (
+              <div class="flex flex-wrap gap-1.5">
+                {project.techs.slice(0, 4).map((tech) => (
+                  <span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-blue-500/10 border border-blue-400/20 text-blue-300">
+                    {tech}
+                  </span>
+                ))}
+                {project.techs.length > 4 && (
+                  <span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-white/5 border border-white/10 text-slate-400">
+                    +{project.techs.length - 4}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
-        </button>
+        </a>
       ))
     }
   </div>
-
-  {projects.map((project) => <ProjectModal projectId={project.slug} />)}
 </section>
-
-<script>
-  import { marked } from "marked";
-
-  interface Project {
-    slug: string;
-    title: string;
-    description: string;
-    longDescription: string;
-    techs: string[];
-    media: {
-      type: "image" | "video";
-      src: string;
-      poster?: string;
-      position?: string;
-    };
-    github?: string;
-    demo?: string;
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const projectCards = document.querySelectorAll(".project-card");
-
-    projectCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const modalId = card.getAttribute("data-modal");
-        const projectDataStr = card.getAttribute("data-project");
-
-        if (!modalId || !projectDataStr) return;
-
-        const projectData: Project = JSON.parse(projectDataStr);
-        const modal = document.getElementById(modalId);
-        const modalContent = document.getElementById(
-          `modal-content-${projectData.slug}`
-        );
-
-        if (modal && modalContent) {
-          const htmlContent = marked.parse(projectData.longDescription);
-
-          modalContent.innerHTML = `
-            <div class="relative" style="color: #e2e8f0;">
-              <!-- Media header -->
-              <div class="relative h-72 md:h-96 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
-                ${
-                  projectData.media.type === "image"
-                    ? `<img src="${projectData.media.src}" alt="${projectData.title}" class="w-full h-full object-cover opacity-80" style="object-position: ${projectData.media.position ?? 'top'}"/>`
-                    : `<video src="${projectData.media.src}" poster="${projectData.media.poster || ""}" class="w-full h-full object-cover opacity-80" controls playsinline></video>`
-                }
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
-
-                <!-- Title overlay -->
-                <div class="absolute bottom-0 left-0 right-0 p-8">
-                  <h2 style="color: white; font-size: 2rem; font-weight: 700; line-height: 1.2;">
-                    ${projectData.title}
-                  </h2>
-                </div>
-              </div>
-
-              <!-- Divider -->
-              <div style="height: 1px; background: rgba(255,255,255,0.05);"></div>
-
-              <!-- Content -->
-              <div style="padding: 2.5rem; background: #0d1117; color: #cbd5e1; display: flex; flex-direction: column; gap: 2rem;">
-
-                <!-- Long description -->
-                <div class="markdown-content">
-                  ${htmlContent}
-                </div>
-
-                <!-- Stack -->
-                <div style="padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
-                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-                    <span style="color: #60a5fa; font-size: 1rem;">⬡</span>
-                    <h3 style="color: white; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.025em;">Stack Tecnológico</h3>
-                  </div>
-                  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                    ${projectData.techs
-                      .map(
-                        (tech: string) => `
-                      <span style="padding: 0.25rem 0.625rem; font-size: 0.75rem; font-weight: 500; border-radius: 0.5rem; background: rgba(59,130,246,0.1); border: 1px solid rgba(96,165,250,0.2); color: #93c5fd;">
-                        ${tech}
-                      </span>`
-                      )
-                      .join("")}
-                  </div>
-                </div>
-
-                <!-- Actions -->
-                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
-                  ${
-                    projectData.demo
-                      ? `<a href="${projectData.demo}" target="_blank" rel="noopener noreferrer" class="modal-demo-btn">
-                          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                          </svg>
-                          Ver Demo
-                        </a>`
-                      : ""
-                  }
-                  ${
-                    projectData.github
-                      ? `<a href="${projectData.github}" target="_blank" rel="noopener noreferrer" class="modal-github-btn">
-                          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
-                          </svg>
-                          Ver en GitHub
-                        </a>`
-                      : ""
-                  }
-                </div>
-              </div>
-            </div>
-          `;
-
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-          setTimeout(() => {
-            modal.classList.add("show");
-          }, 10);
-          document.body.style.overflow = "hidden";
-        }
-      });
-    });
-  });
-</script>
