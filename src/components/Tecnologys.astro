@@ -119,11 +119,10 @@ const accentMap: Record<string, { border: string; badge: string; badgeText: stri
             border ${a.border}
             p-6
             transition-all duration-300 ease-out
-            cursor-default
           `}
         >
           <!-- Subtle top glow on hover -->
-          <div class="absolute inset-x-0 top-0 h-px rounded-full opacity-0 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-px rounded-full opacity-0 transition-opacity duration-300 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
           <!-- Header row -->
           <div class="flex items-center gap-3 mb-4">
@@ -144,7 +143,6 @@ const accentMap: Record<string, { border: string; badge: string; badgeText: stri
                   rounded-lg
                   ${a.badge} ${a.badgeText}
                   transition-colors duration-150
-                  cursor-default select-none
                 `}
               >
                 {tech}

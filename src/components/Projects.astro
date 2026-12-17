@@ -2,9 +2,9 @@
 import { projects, resolveAssetUrl } from "../data/projects";
 ---
 
-<section id="proyectos" class="max-w-7xl mx-auto px-6 py-20">
+<section id="proyectos" class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 pb-20">
   <!-- Header -->
-  <header class="text-center mb-16">
+  <header class="text-center mb-14">
     <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">
       Mis <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Proyectos</span>
     </h2>
@@ -13,82 +13,248 @@ import { projects, resolveAssetUrl } from "../data/projects";
     </p>
   </header>
 
-  <!-- Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {
-      projects.map((project) => (
-        <a
-          href={`${import.meta.env.BASE_URL}projects/${project.slug}`}
-          class="group project-card flex flex-col relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden w-full text-left hover:bg-white/[0.06] hover:border-white/20 transition-colors duration-200"
-        >
-          <!-- Media -->
-          <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
-            {project.media ? (
-              project.media.type === "image" ? (
-                <img
-                  src={resolveAssetUrl(project.media.src)}
-                  alt={project.title}
-                  class="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-[1.02] transition-all duration-300"
-                  style={`object-position: ${project.media.position ?? "top"}`}
-                />
-              ) : (
-                <video
-                  src={resolveAssetUrl(project.media.src)}
-                  poster={project.media.poster ? resolveAssetUrl(project.media.poster) : undefined}
-                  class="w-full h-full object-cover opacity-80"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                />
-              )
-            ) : (
-              <div class="w-full h-full flex flex-col justify-between p-5 bg-gradient-to-br from-slate-900 via-[#0f1c33] to-slate-900">
-                <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
-                  <span class="text-blue-400">⬡</span>
-                  {project.repo}
-                </span>
-                <p class="text-xs font-mono text-slate-500">README.md · Artículo técnico</p>
-              </div>
-            )}
-          </div>
+  <!-- Carrusel -->
+  <div data-projects-carousel>
+    <div class="flex items-center gap-4 lg:gap-6">
+      <!-- Flecha izquierda (por fuera del carrusel en desktop) -->
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Proyecto anterior"
+        class="hidden md:flex shrink-0 items-center justify-center w-14 h-14 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/15 text-slate-200 shadow-lg hover:bg-blue-500/20 hover:border-blue-400/50 hover:text-white hover:scale-105 transition-all cursor-pointer"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
 
-          <!-- Divider -->
-          <div class="h-px bg-white/5" />
-
-          <!-- Info -->
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-2.5">
-                <h3 class="text-sm font-semibold text-white tracking-wide group-hover:text-blue-300 transition-colors">
-                  {project.title}
-                </h3>
-                <svg class="w-4 h-4 text-slate-500 group-hover:text-blue-400 shrink-0 mt-0.5 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
-                </svg>
-              </div>
-              <p class="text-slate-400 text-xs leading-relaxed line-clamp-2">
-                {project.description}
-              </p>
-            </div>
-
-            {project.techs.length > 0 && (
-              <div class="flex flex-wrap gap-1.5">
-                {project.techs.slice(0, 4).map((tech) => (
-                  <span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-blue-500/10 border border-blue-400/20 text-blue-300">
-                    {tech}
-                  </span>
-                ))}
-                {project.techs.length > 4 && (
-                  <span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-white/5 border border-white/10 text-slate-400">
-                    +{project.techs.length - 4}
-                  </span>
+      <!-- Pista del carrusel -->
+      <div
+        data-carousel-track
+        class="carousel-track flex-1 min-w-0 flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2"
+      >
+        {
+          projects.map((project, index) => (
+            <a
+              href={`${import.meta.env.BASE_URL}projects/${project.slug}`}
+              data-carousel-card
+              data-index={index}
+              class="group project-card snap-start shrink-0 w-[86%] sm:w-[76%] md:w-[66%] lg:w-[45.5%] flex flex-col relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden text-left hover:bg-white/[0.06] hover:border-white/20 transition-colors duration-200"
+            >
+              <!-- Media -->
+              <div class="aspect-video overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
+                {project.media ? (
+                  project.media.type === "image" ? (
+                    <img
+                      src={resolveAssetUrl(project.media.src)}
+                      alt={project.title}
+                      class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
+                      style={`object-position: ${project.media.position ?? "top"}`}
+                    />
+                  ) : (
+                    <video
+                      src={resolveAssetUrl(project.media.src)}
+                      poster={project.media.poster ? resolveAssetUrl(project.media.poster) : undefined}
+                      class="w-full h-full object-cover opacity-85"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                    />
+                  )
+                ) : (
+                  <div class="w-full h-full flex flex-col justify-between p-6 bg-gradient-to-br from-slate-900 via-[#0f1c33] to-slate-900">
+                    <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+                      <span class="text-blue-400">⬡</span>
+                      {project.repo}
+                    </span>
+                    <p class="text-sm font-mono text-slate-500">README.md · Artículo técnico</p>
+                  </div>
                 )}
               </div>
-            )}
-          </div>
-        </a>
-      ))
-    }
+
+              <!-- Divider -->
+              <div class="h-px bg-white/5" />
+
+              <!-- Info -->
+              <div class="p-6 md:p-7 flex-1 flex flex-col justify-between gap-5">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <h3 class="text-lg md:text-xl font-semibold text-white tracking-wide group-hover:text-blue-300 transition-colors">
+                      {project.title}
+                    </h3>
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400 shrink-0 mt-1 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+                    </svg>
+                  </div>
+                  <p class="text-slate-400 text-sm md:text-[15px] leading-relaxed line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
+
+                {project.techs.length > 0 && (
+                  <div class="flex flex-wrap gap-2">
+                    {project.techs.slice(0, 5).map((tech) => (
+                      <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-blue-500/10 border border-blue-400/20 text-blue-300">
+                        {tech}
+                      </span>
+                    ))}
+                    {project.techs.length > 5 && (
+                      <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-white/5 border border-white/10 text-slate-400">
+                        +{project.techs.length - 5}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Flecha derecha (por fuera del carrusel en desktop) -->
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Siguiente proyecto"
+        class="hidden md:flex shrink-0 items-center justify-center w-14 h-14 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/15 text-slate-200 shadow-lg hover:bg-blue-500/20 hover:border-blue-400/50 hover:text-white hover:scale-105 transition-all cursor-pointer"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Controles inferiores (móvil + indicadores) -->
+    <div class="flex items-center justify-center gap-4 mt-7">
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Proyecto anterior"
+        class="flex md:hidden items-center justify-center w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 text-slate-300 hover:bg-blue-500/20 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2" data-carousel-dots>
+        {
+          projects.map((project, index) => (
+            <button
+              type="button"
+              data-carousel-dot={index}
+              aria-label={`Ir a ${project.title}`}
+              class:list={[
+                "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                index === 0 ? "w-7 bg-blue-400" : "w-2 bg-white/20 hover:bg-white/40",
+              ]}
+            />
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Siguiente proyecto"
+        class="flex md:hidden items-center justify-center w-11 h-11 rounded-full bg-white/[0.05] border border-white/10 text-slate-300 hover:bg-blue-500/20 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
   </div>
 </section>
+
+<style>
+  .carousel-track {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>("[data-projects-carousel]");
+  if (carousel) {
+    const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+    const cards = Array.from(carousel.querySelectorAll<HTMLElement>("[data-carousel-card]"));
+    const prevButtons = carousel.querySelectorAll<HTMLButtonElement>("[data-carousel-prev]");
+    const nextButtons = carousel.querySelectorAll<HTMLButtonElement>("[data-carousel-next]");
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]"));
+
+    if (track && cards.length > 0) {
+      const getGap = () => {
+        const style = window.getComputedStyle(track);
+        return parseFloat(style.columnGap || style.gap || "24") || 24;
+      };
+
+      const getStep = () => cards[0].offsetWidth + getGap();
+
+      const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+      const getMaxIndex = () => {
+        const step = getStep();
+        if (step <= 0) return cards.length - 1;
+        return Math.min(cards.length - 1, Math.max(0, Math.round(getMaxScroll() / step)));
+      };
+
+      const getActiveIndex = () => {
+        const step = getStep();
+        if (step <= 0) return 0;
+        return Math.min(getMaxIndex(), Math.max(0, Math.round(track.scrollLeft / step)));
+      };
+
+      const updateDots = () => {
+        const maxIndex = getMaxIndex();
+        const active = getActiveIndex();
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("hidden", idx > maxIndex);
+          const isActive = idx === active;
+          dot.classList.toggle("w-7", isActive);
+          dot.classList.toggle("bg-blue-400", isActive);
+          dot.classList.toggle("w-2", !isActive);
+          dot.classList.toggle("bg-white/20", !isActive);
+        });
+      };
+
+      const scrollToIndex = (index: number) => {
+        const clamped = Math.min(getMaxIndex(), Math.max(0, index));
+        const target = Math.min(getMaxScroll(), clamped * getStep());
+        track.scrollTo({ left: target, behavior: "smooth" });
+      };
+
+      prevButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const current = getActiveIndex();
+          scrollToIndex(current <= 0 ? getMaxIndex() : current - 1);
+        });
+      });
+
+      nextButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const current = getActiveIndex();
+          scrollToIndex(current >= getMaxIndex() ? 0 : current + 1);
+        });
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => scrollToIndex(idx));
+      });
+
+      let rafId = 0;
+      track.addEventListener("scroll", () => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(updateDots);
+      }, { passive: true });
+
+      window.addEventListener("resize", updateDots, { passive: true });
+      updateDots();
+    }
+  }
+</script>
